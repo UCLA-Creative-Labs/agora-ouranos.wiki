@@ -16,7 +16,7 @@ or if you are more interested in our cloud architecture:
 
 ![cloud](misc/cloud.png)
 
-## Overview Breakdown
+## High Level Breakdown
 
 [```WebSocket Protocol```](https://github.com/UCLA-Creative-Labs/project-gaia-server/wiki/Communication-Protocol-(WebSocket)) enables real-time event-driven communication between clients and servers. ```socket.io``` underpins the communication protocol throughout the entirety of ```Agora```.
 
