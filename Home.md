@@ -10,11 +10,11 @@ We developed our backend with scalability in mind. We quickly came to the conclu
 
 At a glance, our backend is implemented as follows:
 
-![architecture](../misc/architecture.png)
+![architecture](misc/architecture.png)
 
 or if you are more interested in our cloud architecture:
 
-![cloud](../misc/cloud.png)
+![cloud](misc/cloud.png)
 
 ## Overview Breakdown
 
