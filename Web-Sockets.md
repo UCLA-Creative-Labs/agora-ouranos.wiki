@@ -1,0 +1,1 @@
+This page is to talk about how we connect clients to our backend through socket.io.
