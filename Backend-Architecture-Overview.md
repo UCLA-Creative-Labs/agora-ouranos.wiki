@@ -1,1 +1,0 @@
-This page is to give a more architectural explanation of how Ouranos works.
