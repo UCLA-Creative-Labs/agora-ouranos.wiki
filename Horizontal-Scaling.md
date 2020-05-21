@@ -1,0 +1,1 @@
+This section is dedicated to horizontal scaling through Redis and read replicas.
