@@ -15,6 +15,30 @@ Clone the repository:
 
 ```
 
+## Set up a .env file
+
+We utilize a ```.env``` file for security reasons and recommend you follow the same protocol. 
+
+```
+Put the .env file in your root directory for your project
+
+    cd agora-ouranos
+    touch .env
+
+Add the following to your .env file:
+
+    DB_USER=<YOUR USERNAME HERE>        // by default our script, canvas_psql.sh, sets this to 'opc'
+    DB_PWD=<YOUR PASSWORD HERE>
+    DB_HOST=<PUBLIC IP OF DB HERE>      // if running locally then 127.0.0.1
+    DB_NAME=canvas-db
+    DB_PORT=5432                        // if unspecified postgres automatically ports to 5432
+
+    REDIS_HOST=<PUBLIC IP HERE>         // if unbound, this is just the public IP or 127.0.0.1
+    REDIS_PORT=6379                     // if unspecified redis automatically ports to 6379
+    REDIS_PWD=<YOUR PASSWORD HERE>
+
+```
+
 ## Installing Dependencies and Requirements
 
 We have a script to download all the stuff you need.
