@@ -1,3 +1,29 @@
 Welcome to the **Agora Ouranos** wiki! 
 
-We dubbed our backend architecture after the sky titan Ouranos. Much like how the sky is an integral part of our lives that we all take for granted, our backend models a similar ideology. As the father of titans and the husband of Gaia (frontend), Ouranos was a fitting name to encompass the entirety of our backend.
+We dubbed our backend architecture after the sky titan **Ouranos**. Much like how the sky is an integral part of our lives that we all take for granted, our backend models a similar ideology. As the father of titans and the husband of **Gaia** (frontend), **Ouranos** was a fitting name to encompass the entirety of our backend.
+
+# Architecture
+
+We developed our backend with scalability in mind. We quickly came to the conclusion that a singular ```Node.js``` application server connected to a ```PostgreSQL``` database would not be sufficient to combat user load. Thus, we turned towards creating a more distributed system to handle greater amounts of user connections.
+
+## Diagrammatic Flow
+
+At a glance, our backend is implemented as follows:
+
+![architecture](/misc/architecture.png)
+
+or if you are more interested in our cloud architecture:
+
+![cloud](/misc/cloud.png)
+
+## Overview Breakdown
+
+```WebSocket Protocol``` enables real-time event-driven communication between clients and servers. ```socket.io``` underpins the communication protocol throughout the entirety of ```Agora```.
+
+```Load Balancer``` **(Atlas)** allows us to coordinate distribution of clients to multiple ```node.js``` servers through an IP Hash Policy. Enabled with an SSL connection, our listener, **Hermes**, listens for socket connections and emissions from clients at ```https://atlas.creativelabsucla.com/```.
+
+```Application Servers``` developed via ```node.js``` and ```express.js``` to provide server-side computation, optimization, and redirecting. We have 3 instances running (**Prometheus**, **Hyperion**, **Chronos**) each with 1+ app servers listening for client connections redirected by **Atlas**.
+
+```Redis``` utilized to allow our multiple app servers to communicate with each other as they get new strokes from the client. ```socket.io-redis``` provides really great utility for global communication between app servers through an integrated ```pub/sub`` protocol. 
+
+```PostgreSQL``` our **Achilles** heel and integral part of our backend. We used ```PostgreSQL``` because of its [ACID](https://retool.com/blog/whats-an-acid-compliant-database/) properties. We table our data through two columns: ```timestamp``` and ```JSON object```.
