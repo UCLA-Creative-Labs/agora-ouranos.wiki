@@ -1,0 +1,1 @@
+This page is dedicated towards PostgreSQL and Redis.
